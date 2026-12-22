@@ -1,0 +1,15 @@
+services:
+  anote:
+    build: .
+    ports:
+      - '4000:4000'
+    environment:
+      - PORT=4000
+      - AUTH_SECRET=troque-por-um-segredo-forte
+      - MAX_UPLOAD_BYTES=52428800
+    volumes:
+      - anote_data:/data
+    restart: unless-stopped
+
+volumes:
+  anote_data:
